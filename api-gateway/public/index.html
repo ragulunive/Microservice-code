@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Microservices Demo UI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        pre {
+            background: #222;
+            color: #0f0;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Microservices Dashboard</h1>
+
+<div>
+    <button onclick="getUsers()">Load Users</button>
+    <button onclick="getOrders()">Load Orders</button>
+</div>
+
+<div style="margin-top:20px;">
+    <input type="number" id="orderId" placeholder="Enter Order ID">
+    <button onclick="getOrderById()">Get Order Details</button>
+</div>
+
+<div class="card">
+    <h3>Response:</h3>
+    <pre id="output">Click a button to fetch data...</pre>
+</div>
+
+<script>
+    const API_BASE = "http://localhost:3000";
+
+    async function getUsers() {
+        const response = await fetch(`${API_BASE}/users`);
+        const data = await response.json();
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    }
+
+    async function getOrders() {
+        const response = await fetch(`${API_BASE}/orders`);
+        const data = await response.json();
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    }
+
+    async function getOrderById() {
+        const id = document.getElementById("orderId").value;
+        if (!id) {
+            alert("Please enter an order ID");
+            return;
+        }
+
+        const response = await fetch(`${API_BASE}/orders/${id}`);
+        const data = await response.json();
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    }
+</script>
+
+</body>
+</html>
